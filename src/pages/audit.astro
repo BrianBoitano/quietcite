@@ -98,6 +98,7 @@ const year = new Date().getFullYear();
         <a href="/#how">How it works</a>
         <a href="/#honesty">Our stance</a>
         <a href="/methodology">Methodology</a>
+        <a href="/pilot">Pilot</a>
         <a href="/#faq">FAQ</a>
       </nav>
       <a class="btn-ghost nav-cta" href="#run">Run an audit</a>
@@ -202,6 +203,14 @@ const year = new Date().getFullYear();
           </p>
         </form>
       </div>
+
+      <div class="container pilot-band reveal">
+        <div>
+          <h2>Want the full before/after?</h2>
+          <p>The snapshot is a point-in-time read. A free 30-day white-label pilot shows the movement, under your brand.</p>
+        </div>
+        <a class="btn pilot-band-btn" href="/pilot">Want the full before/after? Start a free 30-day pilot &rarr;</a>
+      </div>
     </section>
   </main>
 
@@ -213,6 +222,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-meta">
         <a href="/methodology">Methodology</a>
+        <a href="/pilot">Pilot</a>
         <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         <span>Washington, USA</span>
         <span>&copy; {year} Quietcite</span>
@@ -382,6 +392,11 @@ const year = new Date().getFullYear();
     .foot-note { color: var(--text-dim); font-size: 0.92rem; max-width: 380px; margin: 0; }
     .foot-meta { display: flex; flex-direction: column; gap: 4px; text-align: right; color: var(--text-dim); font-size: 0.92rem; }
     .foot-meta a { color: var(--text-soft); }
+
+    .pilot-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(40px,6vw,64px); padding: clamp(26px,4vw,38px) clamp(26px,4vw,44px); border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: linear-gradient(120deg, rgba(23,21,46,0.6), rgba(10,16,30,0.55)); }
+    .pilot-band h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 6px; }
+    .pilot-band p { margin: 0; color: var(--text-soft); max-width: 460px; }
+    .pilot-band-btn { flex: none; }
 
     @media (max-width: 900px) {
       .form-wrap { grid-template-columns: 1fr; gap: 32px; }

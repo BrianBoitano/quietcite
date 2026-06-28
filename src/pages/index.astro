@@ -131,6 +131,7 @@ const year = new Date().getFullYear();
         <a href="#honesty">Our stance</a>
         <a href="/audit">Free audit</a>
         <a href="/methodology">Methodology</a>
+        <a href="/pilot">Pilot</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="btn-ghost nav-cta" href={mailto}>Book a pilot</a>
@@ -298,7 +299,10 @@ const year = new Date().getFullYear();
               You own the results.
             </p>
           </div>
-          <a class="btn audit-cta-btn" href="/audit">Run a free AI Visibility Audit</a>
+          <div class="audit-cta-actions">
+            <a class="btn audit-cta-btn" href="/audit">Run a free AI Visibility Audit</a>
+            <a class="btn-ghost audit-cta-btn" href="/pilot">Or start a free 30-day pilot &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -345,7 +349,9 @@ const year = new Date().getFullYear();
         <p class="foot-note">An independent, white-label execution partner. We never contact your clients.</p>
       </div>
       <div class="foot-meta">
+        <a href="/audit">Free audit</a>
         <a href="/methodology">Methodology</a>
+        <a href="/pilot">Pilot</a>
         <a href={mailto}>{contactEmail}</a>
         <span>Washington, USA</span>
         <span>&copy; {year} Quietcite</span>
@@ -502,6 +508,7 @@ const year = new Date().getFullYear();
     .audit-cta-text h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: 12px; }
     .audit-cta-text p { margin: 0; font-size: 1.02rem; }
     .audit-cta-btn { flex: none; }
+    .audit-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; flex: none; align-items: center; }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; }
