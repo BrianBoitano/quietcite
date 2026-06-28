@@ -1,0 +1,394 @@
+---
+import Base from "../layouts/Base.astro";
+
+const siteName = "Quietcite";
+const title = "Free AI Visibility Audit — see if you get cited in AI answers | Quietcite";
+const description =
+  "A free AI Visibility Audit that measures whether a firm gets cited in AI answers — ChatGPT, Gemini, Perplexity, Google AI Overviews — across multiple engines on real buyer-intent questions. Run it on any domain. You own the results.";
+const canonical = "https://www.quietcite.com/audit";
+const contactEmail = "hello@quietcite.com";
+
+const engines = ["ChatGPT", "Gemini", "Perplexity", "Google AI Overviews"];
+
+const steps = [
+  {
+    t: "Real buyer-intent questions",
+    d: "We ask the questions a real prospect would type, the ones with money behind them, not vanity brand lookups like “what is [your firm].”",
+  },
+  {
+    t: "Multiple engines, one pass",
+    d: "We check those questions across the major AI engines and record whether the domain is named or cited in the answer each one writes.",
+  },
+  {
+    t: "A snapshot you can read",
+    d: "You get a visibility read plus the exact questions where the firm shows up, and the ones where it is absent. No invented precision score.",
+  },
+  {
+    t: "Honest by design",
+    d: "AI answers vary between runs and engines, so this is a point-in-time snapshot, not a deterministic rank and not a guarantee.",
+  },
+];
+
+const serviceLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Free AI Visibility Audit",
+  serviceType: "Generative engine optimization (GEO) visibility measurement",
+  provider: { "@type": "Organization", name: siteName, url: "https://www.quietcite.com" },
+  areaServed: "US",
+  description:
+    "A free, point-in-time measurement of whether a firm is cited in AI-generated answers across multiple engines on real buyer-intent questions.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  url: canonical,
+};
+const webPageLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  url: canonical,
+  description: description,
+  isPartOf: { "@type": "WebSite", name: siteName, url: "https://www.quietcite.com" },
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What does the AI Visibility Audit actually measure?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "It measures whether a given domain gets named or cited in AI-generated answers across multiple engines (ChatGPT, Gemini, Perplexity, Google AI Overviews) on real buyer-intent questions, not vanity brand lookups. It is a point-in-time snapshot, not a deterministic rank.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is this a deterministic ranking?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. AI answers vary between runs and engines, so the audit is an honest point-in-time snapshot of citation visibility, not a fixed rank or a guarantee.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I own the results?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Run it on any domain you like, your own or a client's. The report is emailed to you and the results are yours.",
+      },
+    },
+  ],
+};
+
+const year = new Date().getFullYear();
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={[serviceLd, webPageLd, faqLd]}
+>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-in">
+      <a class="brand" href="/">Quiet<span class="grad">cite</span></a>
+      <nav class="nav-links">
+        <a href="/#how">How it works</a>
+        <a href="/#honesty">Our stance</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <a class="btn-ghost nav-cta" href="#run">Run an audit</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+      </div>
+      <div class="container hero-in">
+        <span class="pill reveal"><span class="dot"></span> Free resource · no contract · no gate</span>
+        <h1 class="reveal">
+          Do you get <em class="serif grad">cited</em> in AI answers?<br />Find out free.
+        </h1>
+        <p class="lead reveal">
+          The Free AI Visibility Audit measures whether a firm actually gets cited in AI answers —
+          ChatGPT, Gemini, Perplexity, and Google's AI Overviews — across multiple engines on the
+          real buyer-intent questions its prospects are asking. Run it on any domain. You own the
+          results.
+        </p>
+        <div class="cta-row reveal">
+          <a class="btn" href="#run">Run a free audit</a>
+          <a class="btn-ghost" href="#how">How it works</a>
+        </div>
+        <div class="engines reveal">
+          <span class="engines-label">Measured across</span>
+          {engines.map((e) => <span class="engine">{e}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">How the audit works</span>
+          <h2>A point-in-time snapshot, measured honestly</h2>
+          <p class="sec-sub">No vanity lookups, no invented rank, no guarantees. Just where the engines put you today.</p>
+        </div>
+        <div class="grid">
+          {steps.map((s) => (
+            <article class="card reveal">
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- RUN / FORM -->
+    <section id="run" class="section">
+      <div class="container form-wrap reveal">
+        <div class="form-intro">
+          <span class="kicker">Run an audit</span>
+          <h2>Generate your snapshot</h2>
+          <p>
+            Enter a work email and the domain you want measured — your own, or a client's. We run
+            the audit and email the report to you. It takes a few minutes.
+          </p>
+          <ul class="assure">
+            <li><span class="ok" aria-hidden="true">&#10003;</span> You own the results, on any domain.</li>
+            <li><span class="ok" aria-hidden="true">&#10003;</span> No setup fee, no contract, no sales gate.</li>
+            <li><span class="ok" aria-hidden="true">&#10003;</span> Honest methodology — a snapshot, not a guaranteed rank.</li>
+          </ul>
+        </div>
+
+        <form id="audit-form" class="form-card" novalidate>
+          <!-- honeypot: real people never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="company-url">Company URL</label>
+            <input id="company-url" name="honeypot" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label for="email">Work email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@firm.com" />
+
+          <label for="domain">Domain to audit <span class="req">*</span></label>
+          <input id="domain" name="domain" type="text" required placeholder="examplefirm.com" />
+
+          <div class="grid2">
+            <div>
+              <label for="name">Your name <span class="opt">(optional)</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" />
+            </div>
+            <div>
+              <label for="agency">Agency <span class="opt">(optional)</span></label>
+              <input id="agency" name="agency" type="text" autocomplete="organization" placeholder="Example Marketing" />
+            </div>
+          </div>
+
+          <button class="btn form-btn" type="submit" id="submit-btn">Generate my snapshot</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="fine">
+            Multi-engine, buyer-intent queries, and a point-in-time snapshot because AI answers vary.
+            No guarantees, no rankings sold, no snake oil. Your report is emailed to the address you provide.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot-in">
+      <div>
+        <p class="brand foot-brand">Quiet<span class="grad">cite</span></p>
+        <p class="foot-note">The report is emailed to you, usually within a few minutes. We never contact your clients.</p>
+      </div>
+      <div class="foot-meta">
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <span>Washington, USA</span>
+        <span>&copy; {year} Quietcite</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        els.forEach(function (el) { el.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+        els.forEach(function (el, i) {
+          el.style.transitionDelay = Math.min(i % 6, 5) * 55 + "ms";
+          io.observe(el);
+        });
+      }
+
+      var form = document.getElementById("audit-form");
+      var btn = document.getElementById("submit-btn");
+      var statusEl = document.getElementById("status");
+
+      function setStatus(msg, kind) {
+        statusEl.textContent = msg;
+        statusEl.className = "status" + (kind ? " " + kind : "");
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        setStatus("", "");
+
+        var payload = {
+          email: form.email.value.trim(),
+          domain: form.domain.value.trim(),
+          name: form.name.value.trim(),
+          agency: form.agency.value.trim(),
+          honeypot: form.honeypot.value.trim(),
+        };
+
+        if (!payload.email || !payload.domain) {
+          setStatus("Please add your work email and a domain to audit.", "err");
+          return;
+        }
+
+        btn.disabled = true;
+        var original = btn.textContent;
+        btn.textContent = "Submitting…";
+
+        try {
+          var res = await fetch("/api/audit-request", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          var data = {};
+          try { data = await res.json(); } catch (_) {}
+
+          if (res.ok && data && data.ok) {
+            form.reset();
+            setStatus("Your snapshot is being generated. It takes a few minutes; we'll email it to you.", "ok");
+            btn.textContent = "Submitted";
+            return;
+          }
+          setStatus((data && data.error) || "Something went wrong. Please try again in a moment.", "err");
+          btn.disabled = false;
+          btn.textContent = original;
+        } catch (err) {
+          setStatus("Network error. Please check your connection and try again.", "err");
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    .grain {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+    main, .nav, .foot { position: relative; z-index: 1; }
+
+    .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; backdrop-filter: blur(14px); background: rgba(7, 8, 13, 0.6); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
+    .brand { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.04em; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--text-soft); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-cta { padding: 9px 16px; font-size: 0.92rem; }
+
+    /* hero */
+    .hero { position: relative; padding: clamp(56px, 8vw, 104px) 0 56px; overflow: hidden; }
+    .aurora { position: absolute; inset: -20% -10% auto -10%; height: 660px; z-index: 0; filter: blur(70px); opacity: 0.55; }
+    .blob { position: absolute; border-radius: 50%; }
+    .b1 { width: 520px; height: 520px; top: -120px; left: 6%; background: radial-gradient(circle, rgba(167,139,250,0.5), transparent 62%); animation: drift 20s ease-in-out infinite; }
+    .b2 { width: 540px; height: 540px; top: -90px; right: 4%; background: radial-gradient(circle, rgba(34,211,238,0.4), transparent 62%); animation: drift 24s ease-in-out infinite reverse; }
+    @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,30px) scale(1.08); } 66% { transform: translate(-30px,20px) scale(0.96); } }
+    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+
+    .hero-in { position: relative; z-index: 2; max-width: 760px; }
+    .hero-in h1 { margin: 22px 0 0; }
+    .lead { font-size: 1.18rem; color: var(--text-soft); max-width: 620px; margin-top: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; align-items: center; }
+
+    .engines { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .engines-label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+    .engine { font-weight: 600; color: var(--text-soft); letter-spacing: -0.01em; }
+
+    /* sections */
+    .section { padding: clamp(48px, 7vw, 84px) 0; }
+    .sec-head { max-width: 620px; margin-bottom: 40px; }
+    .kicker { display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-1); margin-bottom: 14px; }
+    .sec-sub { font-size: 1.05rem; margin-top: 8px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { position: relative; padding: 26px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--line-2); background: var(--panel-2); }
+    .card h3 { margin-bottom: 7px; }
+    .card p { margin: 0; font-size: 0.96rem; color: var(--text-soft); }
+
+    /* form */
+    .form-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    .form-intro { max-width: 460px; }
+    .form-intro h2 { margin-bottom: 14px; }
+    .assure { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 11px; }
+    .assure li { display: flex; gap: 12px; align-items: baseline; color: var(--text-soft); font-size: 1rem; }
+    .assure .ok { color: var(--brand-3); font-weight: 700; flex: none; }
+
+    .form-card {
+      position: relative; padding: clamp(24px, 3vw, 34px);
+      border-radius: var(--radius-lg); border: 1px solid var(--line-2);
+      background: linear-gradient(180deg, rgba(20,22,34,0.7), rgba(11,13,21,0.8));
+      box-shadow: 0 30px 80px -34px rgba(96,165,250,0.4);
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.01em; color: var(--text-soft); margin: 16px 0 7px; }
+    label:first-of-type { margin-top: 0; }
+    .req { color: var(--brand-3); }
+    .opt { color: var(--text-dim); font-weight: 400; }
+    input {
+      width: 100%; padding: 12px 14px; font-size: 1rem; font-family: var(--font-sans);
+      color: var(--text); background: rgba(7,8,13,0.6); border: 1px solid var(--line-2);
+      border-radius: 11px; outline: none; transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    input::placeholder { color: var(--text-dim); }
+    input:focus { border-color: var(--brand-3); box-shadow: 0 0 0 3px rgba(34,211,238,0.16); }
+    .hp { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .form-btn { width: 100%; justify-content: center; margin-top: 22px; }
+    .form-btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+    .status { margin: 14px 0 0; font-size: 0.95rem; font-weight: 500; min-height: 1.3em; }
+    .status.ok { color: var(--brand-3); }
+    .status.err { color: #ff8585; }
+    .fine { margin: 16px 0 0; font-size: 0.82rem; color: var(--text-dim); line-height: 1.55; }
+
+    /* footer */
+    .foot { border-top: 1px solid var(--line); padding: 46px 0; margin-top: 20px; }
+    .foot-in { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; }
+    .foot-brand { font-size: 1.2rem; font-weight: 700; margin: 0 0 6px; }
+    .foot-note { color: var(--text-dim); font-size: 0.92rem; max-width: 380px; margin: 0; }
+    .foot-meta { display: flex; flex-direction: column; gap: 4px; text-align: right; color: var(--text-dim); font-size: 0.92rem; }
+    .foot-meta a { color: var(--text-soft); }
+
+    @media (max-width: 900px) {
+      .form-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .grid2 { grid-template-columns: 1fr; }
+      .foot-in { flex-direction: column; }
+      .foot-meta { text-align: left; }
+    }
+  </style>
+</Base>

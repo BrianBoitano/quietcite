@@ -129,6 +129,7 @@ const year = new Date().getFullYear();
       <nav class="nav-links">
         <a href="#how">How it works</a>
         <a href="#honesty">Our stance</a>
+        <a href="/audit">Free audit</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="btn-ghost nav-cta" href={mailto}>Book a pilot</a>
@@ -278,6 +279,25 @@ const year = new Date().getFullYear();
               <span class="cap">{c}</span>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE AUDIT -->
+    <section class="section">
+      <div class="container">
+        <div class="audit-cta reveal">
+          <div class="audit-cta-text">
+            <span class="kicker">Free, no gate</span>
+            <h2>See if you get <em class="serif grad">cited</em> today.</h2>
+            <p>
+              Run our Free AI Visibility Audit on any domain, yours or a client's. It measures
+              whether the firm is cited in AI answers across multiple engines on real buyer-intent
+              questions, then emails you the snapshot. A point-in-time read, not a guaranteed rank.
+              You own the results.
+            </p>
+          </div>
+          <a class="btn audit-cta-btn" href="/audit">Run a free AI Visibility Audit</a>
         </div>
       </div>
     </section>
@@ -473,6 +493,13 @@ const year = new Date().getFullYear();
     .foot-note { color: var(--text-dim); font-size: 0.92rem; max-width: 360px; margin: 0; }
     .foot-meta { display: flex; flex-direction: column; gap: 4px; text-align: right; color: var(--text-dim); font-size: 0.92rem; }
     .foot-meta a { color: var(--text-soft); }
+
+    /* free-audit cta band */
+    .audit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(32px,4vw,46px) clamp(26px,4vw,48px); border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: linear-gradient(120deg, rgba(23,21,46,0.6), rgba(10,16,30,0.55)); }
+    .audit-cta-text { max-width: 620px; }
+    .audit-cta-text h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: 12px; }
+    .audit-cta-text p { margin: 0; font-size: 1.02rem; }
+    .audit-cta-btn { flex: none; }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; }
