@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="600" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="40" width="120" height="120" rx="28" fill="#0a0c14"/>
+  <rect x="25.25" y="41.25" width="117.5" height="117.5" rx="26.75" fill="none" stroke="url(#g)" stroke-opacity="0.55" stroke-width="2.5"/>
+  <text x="84" y="129" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="92" font-weight="600" fill="url(#g)" text-anchor="middle">Q</text>
+  <text x="176" y="128" font-family="Inter, Arial, Helvetica, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">
+    <tspan fill="#0f172a">Quiet</tspan><tspan fill="url(#g)">cite</tspan>
+  </text>
+</svg>
