@@ -4,11 +4,18 @@ import Base from "../layouts/Base.astro";
 const siteName = "Quietcite";
 const title = "Free AI Visibility Audit — see if you get cited in AI answers | Quietcite";
 const description =
-  "A free AI Visibility Audit that measures whether a firm gets cited in AI answers — ChatGPT, Gemini, Perplexity, Google AI Overviews — across multiple engines on real buyer-intent questions. Run it on any domain. You own the results.";
+  "A free AI Visibility Audit that measures whether a firm gets cited in AI answers across leading web-grounded AI answer engines, on real buyer-intent questions. Run it on any domain. You own the results.";
 const canonical = "https://www.quietcite.com/audit";
 const contactEmail = "hello@quietcite.com";
 
-const engines = ["ChatGPT", "Gemini", "Perplexity", "Google AI Overviews"];
+// We query leading web-grounded AI answer engines (live-web, citation-capable).
+// We deliberately do NOT name specific consumer products here, because the
+// audit does not query each of them individually — naming them would overclaim.
+const measuredAcross = [
+  "Web-grounded AI answers",
+  "Live-web citations",
+  "Buyer-intent questions",
+];
 
 const steps = [
   {
@@ -58,7 +65,7 @@ const faqLd = {
       name: "What does the AI Visibility Audit actually measure?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "It measures whether a given domain gets named or cited in AI-generated answers across multiple engines (ChatGPT, Gemini, Perplexity, Google AI Overviews) on real buyer-intent questions, not vanity brand lookups. It is a point-in-time snapshot, not a deterministic rank.",
+        text: "It measures whether a given domain gets named or cited in AI-generated answers from leading web-grounded AI answer engines, on real buyer-intent questions, not vanity brand lookups. It is a point-in-time snapshot, not a deterministic rank.",
       },
     },
     {
@@ -118,18 +125,17 @@ const year = new Date().getFullYear();
           Do you get <em class="serif grad">cited</em> in AI answers?<br />Find out free.
         </h1>
         <p class="lead reveal">
-          The Free AI Visibility Audit measures whether a firm actually gets cited in AI answers —
-          ChatGPT, Gemini, Perplexity, and Google's AI Overviews — across multiple engines on the
-          real buyer-intent questions its prospects are asking. Run it on any domain. You own the
-          results.
+          The Free AI Visibility Audit measures whether a firm actually gets cited in AI answers,
+          across leading web-grounded AI answer engines, on the real buyer-intent questions its
+          prospects are asking. Run it on any domain. You own the results.
         </p>
         <div class="cta-row reveal">
           <a class="btn" href="#run">Run a free audit</a>
           <a class="btn-ghost" href="#how">How it works</a>
         </div>
         <div class="engines reveal">
-          <span class="engines-label">Measured across</span>
-          {engines.map((e) => <span class="engine">{e}</span>)}
+          <span class="engines-label">Measured on</span>
+          {measuredAcross.map((e) => <span class="engine">{e}</span>)}
         </div>
       </div>
     </section>

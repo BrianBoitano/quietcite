@@ -48,6 +48,74 @@ function clean(v: unknown, max = 200): string {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
+// ---------------------------------------------------------------------------
+// Best-effort abuse guards (no external state, no paid services).
+//
+// These raise the cost of casual scripted abuse without a datastore. They are
+// intentionally cheap and imperfect. FUTURE ENHANCEMENT: real durable rate
+// limiting (KV/Upstash) and email double-opt-in confirmation, both of which
+// require shared state we deliberately do not add here.
+// ---------------------------------------------------------------------------
+
+const ALLOWED_ORIGINS = new Set([
+  'https://www.quietcite.com',
+  'https://quietcite.com',
+]);
+
+function sameOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (origin) return ALLOWED_ORIGINS.has(origin);
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try {
+      const u = new URL(referer);
+      return ALLOWED_ORIGINS.has(u.origin);
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+// Per-instance in-memory throttle (best-effort across warm instances only).
+const RATE_MAX = 3; // requests
+const RATE_WINDOW_MS = 10 * 60 * 1000; // per 10 minutes
+const hits = new Map<string, number[]>();
+
+function clientIp(request: Request): string {
+  const xff = request.headers.get('x-forwarded-for') || '';
+  return xff.split(',')[0]?.trim() || 'unknown';
+}
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) {
+      const live = v.filter((t) => now - t < RATE_WINDOW_MS);
+      if (live.length === 0) hits.delete(k);
+      else hits.set(k, live);
+    }
+  }
+  return false;
+}
+
+// Reject absurdly long fields outright (raw, before trimming).
+const MAX_RAW_FIELD = 4000; // pilot notes can be longer than audit fields
+function absurdlyLong(body: any): boolean {
+  for (const k of ['name', 'email', 'agency', 'client_name', 'client_domain', 'notes', 'honeypot']) {
+    const v = body?.[k];
+    if (typeof v === 'string' && v.length > MAX_RAW_FIELD) return true;
+  }
+  return false;
+}
+
 export const POST: APIRoute = async ({ request }) => {
   // 1) Parse JSON body.
   let body: any;
@@ -55,6 +123,21 @@ export const POST: APIRoute = async ({ request }) => {
     body = await request.json();
   } catch {
     return json({ ok: false, error: 'bad json' }, 400);
+  }
+
+  // 1a) Same-origin guard: reject cross-origin / scripted posts.
+  if (!sameOrigin(request)) {
+    return json({ ok: false, error: 'forbidden' }, 403);
+  }
+
+  // 1b) Absurdly long fields -> reject before doing any work.
+  if (absurdlyLong(body)) {
+    return json({ ok: false, error: 'invalid input' }, 400);
+  }
+
+  // 1c) Best-effort per-IP throttle (in-memory, per warm instance).
+  if (rateLimited(clientIp(request))) {
+    return json({ ok: false, error: 'Too many requests. Please try again in a few minutes.' }, 429);
   }
 
   // 2) Honeypot: filled means a bot. Return success-shaped 200, do nothing.
