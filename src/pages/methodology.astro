@@ -1,0 +1,289 @@
+---
+import Base from "../layouts/Base.astro";
+
+const siteName = "Quietcite";
+const title = "How the AI Visibility Audit works — methodology | Quietcite";
+const description =
+  "A plain account of exactly what the Quietcite AI Visibility Audit measures, how it measures it across multiple engines on buyer-intent questions, what it refuses to sell, and how to read your report. Honest measurement, no rank guarantees.";
+const canonical = "https://www.quietcite.com/methodology";
+const contactEmail = "hello@quietcite.com";
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "How the Quietcite AI Visibility Audit Works",
+  description: description,
+  author: { "@type": "Organization", name: siteName, url: "https://www.quietcite.com" },
+  publisher: { "@type": "Organization", name: siteName, url: "https://www.quietcite.com" },
+  mainEntityOfPage: canonical,
+  url: canonical,
+};
+const webPageLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  url: canonical,
+  description: description,
+  isPartOf: { "@type": "WebSite", name: siteName, url: "https://www.quietcite.com" },
+};
+
+const year = new Date().getFullYear();
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={[articleLd, webPageLd]}
+>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-in">
+      <a class="brand" href="/">Quiet<span class="grad">cite</span></a>
+      <nav class="nav-links">
+        <a href="/#how">How it works</a>
+        <a href="/#honesty">Our stance</a>
+        <a href="/methodology">Methodology</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <a class="btn-ghost nav-cta" href="/audit">Free audit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+      </div>
+      <div class="container hero-in">
+        <span class="pill reveal"><span class="dot"></span> Measurement, not vibes</span>
+        <h1 class="reveal">How the AI Visibility Audit <em class="serif grad">works</em>.</h1>
+        <p class="lead reveal">
+          Most AI search optimization is sold on vibes. We sell measurement, so we owe you a plain
+          account of exactly what we measure, how, and where the limits are. If you read one thing
+          about Quietcite, read this.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose reveal">
+        <h2>What we measure</h2>
+        <p>
+          We measure whether a firm gets cited in the answers AI assistants give to real buyer
+          questions. Not whether a chatbot recognizes the brand name when you ask it directly, which
+          proves nothing, but whether the firm shows up when a prospective client asks the kind of
+          question that precedes hiring. For an RIA that might be <em>"who are the best fee-only
+          fiduciary advisors near me."</em> For a CPA firm, <em>"best accountant for a software
+          startup's R&amp;D credits."</em> For a law firm, <em>"top construction litigation attorneys
+          in the state."</em> Those are the moments where being cited, or absent, actually changes who
+          gets the call.
+        </p>
+        <p>
+          For each firm we build a battery of these buyer-intent questions grounded in the firm's real
+          specialty and location, then we put them to multiple AI engines and check, answer by answer,
+          whether the firm is named or its site is cited as a source. The output is a visibility
+          snapshot: how often the firm surfaced, on which questions, in which engines, and where it
+          ranked when it did.
+        </p>
+
+        <h2>How we measure it</h2>
+        <p>Three principles, because each one is a place where a dishonest audit cuts a corner.</p>
+        <div class="principles">
+          <article class="card">
+            <h3>Multiple engines, not one</h3>
+            <p>
+              AI assistants disagree with each other, so a result from a single engine is an anecdote,
+              not a measurement. We query several and report them separately so you can see the spread.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Buyer-intent questions, not brand lookups</h3>
+            <p>
+              Asking an AI "what is Acme Advisors" and celebrating that it answers is theater. The only
+              questions that matter are the ones a buyer would actually ask before they know your client
+              exists.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Variance reported honestly</h3>
+            <p>
+              AI answers are probabilistic. Ask the same question twice and you can get two different
+              answers, and they shift over time as the engines update. A single run is a reading, not a
+              verdict. We tell you that plainly rather than dressing a noisy signal up as a precise score.
+            </p>
+          </article>
+        </div>
+
+        <div class="caveats">
+          <span class="kicker">Honesty is the product</span>
+          <h2>What we do not do, and will not sell you</h2>
+          <ul class="refuse-list">
+            <li>
+              <span class="x" aria-hidden="true">&#215;</span>
+              <span>
+                <strong>We do not guarantee rankings or citations.</strong> Anyone who does is either
+                misunderstanding how these systems work or hoping you do. AI engine behavior is outside
+                any vendor's control, ours included.
+              </span>
+            </li>
+            <li>
+              <span class="x" aria-hidden="true">&#215;</span>
+              <span>
+                <strong>We do not sell llms.txt as a magic key,</strong> or schema markup as a switch
+                that makes you appear in AI answers. Structured data is reasonable hygiene. It is not a
+                causal lever for citation, and presenting it as one overstates what anyone can honestly
+                claim today.
+              </span>
+            </li>
+            <li>
+              <span class="x" aria-hidden="true">&#215;</span>
+              <span>
+                <strong>We do not track deterministic "AI rank"</strong> like it is a search engine
+                position. There is no stable rank to track. Pretending otherwise sells a dashboard, not
+                a result.
+              </span>
+            </li>
+            <li>
+              <span class="x" aria-hidden="true">&#215;</span>
+              <span>
+                <strong>We do not hide the misses.</strong> The audit shows you the questions where the
+                firm was not cited as clearly as the ones where it was, because the gaps are the whole
+                point.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>How to read your report</h2>
+        <p>
+          Your snapshot gives an overall visibility figure, a per-engine breakdown, and the specific
+          questions tested with a citation result on each. Treat the overall figure as a directional
+          baseline, not a grade. The useful detail is in the questions: the ones where competitors get
+          cited and your client does not are the concrete, addressable opportunities. That list is what
+          an actual engagement goes to work on, and it is what a follow-up snapshot measures against.
+        </p>
+
+        <h2>Why we built it this way</h2>
+        <p>
+          We think the honest version of this work is also the more valuable one. If we show you real
+          measurement, including where it is uncertain and where the firm falls short, then when the
+          number moves you can trust that it moved. A vendor who only ever reports wins is not measuring
+          anything. The willingness to publish a flat result, explain it, and keep working is the
+          product. This document is our commitment to that, in writing, before you have paid us a cent.
+        </p>
+      </div>
+
+      <div class="container cta-band reveal">
+        <div>
+          <h2>Run the audit on any domain.</h2>
+          <p>You own the results. We email you the snapshot.</p>
+        </div>
+        <a class="btn" href="/audit">Run a free AI Visibility Audit</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot-in">
+      <div>
+        <p class="brand foot-brand">Quiet<span class="grad">cite</span></p>
+        <p class="foot-note">Honest measurement for AI search visibility. We never contact your clients.</p>
+      </div>
+      <div class="foot-meta">
+        <a href="/methodology">Methodology</a>
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <span>Washington, USA</span>
+        <span>&copy; {year} Quietcite</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        els.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      els.forEach(function (el, i) {
+        el.style.transitionDelay = Math.min(i % 6, 5) * 55 + "ms";
+        io.observe(el);
+      });
+    })();
+  </script>
+
+  <style>
+    .grain {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+    main, .nav, .foot { position: relative; z-index: 1; }
+
+    .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; backdrop-filter: blur(14px); background: rgba(7, 8, 13, 0.6); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
+    .brand { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.04em; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--text-soft); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-cta { padding: 9px 16px; font-size: 0.92rem; }
+
+    .hero { position: relative; padding: clamp(56px, 8vw, 96px) 0 32px; overflow: hidden; }
+    .aurora { position: absolute; inset: -20% -10% auto -10%; height: 600px; z-index: 0; filter: blur(70px); opacity: 0.5; }
+    .blob { position: absolute; border-radius: 50%; }
+    .b1 { width: 500px; height: 500px; top: -120px; left: 6%; background: radial-gradient(circle, rgba(167,139,250,0.5), transparent 62%); animation: drift 20s ease-in-out infinite; }
+    .b2 { width: 520px; height: 520px; top: -90px; right: 4%; background: radial-gradient(circle, rgba(34,211,238,0.4), transparent 62%); animation: drift 24s ease-in-out infinite reverse; }
+    @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,30px) scale(1.08); } 66% { transform: translate(-30px,20px) scale(0.96); } }
+    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+    .hero-in { position: relative; z-index: 2; max-width: 760px; }
+    .hero-in h1 { margin: 22px 0 0; }
+    .lead { font-size: 1.18rem; color: var(--text-soft); max-width: 640px; margin-top: 24px; }
+
+    .section { padding: clamp(40px, 6vw, 72px) 0; }
+
+    /* prose */
+    .prose { max-width: 760px; }
+    .prose h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 48px 0 14px; }
+    .prose h2:first-child { margin-top: 0; }
+    .prose h3 { margin-bottom: 8px; }
+    .prose p { font-size: 1.06rem; color: var(--text-soft); margin: 0 0 1.1em; }
+    .prose em { color: var(--text); font-style: italic; }
+
+    .principles { display: grid; gap: 16px; margin: 22px 0 8px; }
+    .card { padding: 24px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+    .card h3 { margin-bottom: 7px; color: var(--text); }
+    .card p { margin: 0; font-size: 0.98rem; }
+
+    .caveats { margin: 48px 0; padding: clamp(28px,4vw,40px) clamp(24px,4vw,40px); border-radius: var(--radius-lg); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); }
+    .caveats .kicker { display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-3); margin-bottom: 12px; }
+    .caveats h2 { margin: 0 0 18px; }
+    .refuse-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .refuse-list li { display: flex; gap: 13px; align-items: baseline; color: var(--text-soft); font-size: 1.02rem; line-height: 1.6; }
+    .refuse-list .x { color: #ff6b6b; font-weight: 700; font-size: 1.2rem; line-height: 1; flex: none; }
+    .refuse-list strong { color: var(--text); }
+
+    .cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 16px; padding: clamp(28px,4vw,40px) clamp(26px,4vw,44px); border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: linear-gradient(120deg, rgba(23,21,46,0.6), rgba(10,16,30,0.55)); }
+    .cta-band h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 6px; }
+    .cta-band p { margin: 0; color: var(--text-soft); }
+    .cta-band .btn { flex: none; }
+
+    .foot { border-top: 1px solid var(--line); padding: 46px 0; margin-top: 20px; }
+    .foot-in { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; }
+    .foot-brand { font-size: 1.2rem; font-weight: 700; margin: 0 0 6px; }
+    .foot-note { color: var(--text-dim); font-size: 0.92rem; max-width: 380px; margin: 0; }
+    .foot-meta { display: flex; flex-direction: column; gap: 4px; text-align: right; color: var(--text-dim); font-size: 0.92rem; }
+    .foot-meta a { color: var(--text-soft); }
+
+    @media (max-width: 900px) { .nav-links { display: none; } }
+    @media (max-width: 640px) { .foot-in { flex-direction: column; } .foot-meta { text-align: left; } }
+  </style>
+</Base>

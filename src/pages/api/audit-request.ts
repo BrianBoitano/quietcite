@@ -91,16 +91,31 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  // 5) Build the Discord payload. The embed description carries a fenced json
-  //    block holding exactly {email,domain,name,agency} for the engine parser.
+  // 5) Build the Discord payload. It is human-readable (a title + embed fields
+  //    for the human reading the channel) AND machine-readable: the embed
+  //    description still carries a fenced json block holding exactly
+  //    {email,domain,name,agency}, which the engine parser
+  //    (quietcite/intake.py::_extract_payload) scans for. Keys must stay
+  //    exactly email, domain, name, agency.
   const submission = { email, domain, name, agency };
   const fenced = '```json\n' + JSON.stringify(submission) + '\n```';
   const discordPayload = {
-    content: 'new audit request',
+    content: 'New audit request',
     embeds: [
       {
-        title: 'audit-request',
+        title: 'New audit request',
+        // The fenced json block here is what the engine parses. The pretty
+        // fields below are for the human; the engine ignores them.
         description: fenced,
+        color: 0x60a5fa,
+        fields: [
+          { name: 'Email', value: email, inline: true },
+          { name: 'Domain', value: domain, inline: true },
+          { name: 'Name', value: name || '—', inline: true },
+          { name: 'Agency', value: agency || '—', inline: true },
+        ],
+        footer: { text: 'Quietcite • public audit request' },
+        timestamp: new Date().toISOString(),
       },
     ],
   };
