@@ -1,0 +1,276 @@
+---
+import "../styles/global.css";
+
+const siteName = "Quietcite";
+const tagline = "White-label AI search visibility for agencies";
+const description =
+  "Quietcite is the invisible execution partner that gets your clients cited in AI answers. White-label generative engine optimization for agencies serving finance, accounting, and law. Honest measurement, no rank guarantees.";
+const contactEmail = "hello@quietcite.com";
+
+// Single source of truth: rendered on the page AND emitted as FAQ schema.
+const faqs = [
+  {
+    q: "What is generative engine optimization (GEO)?",
+    a: "GEO is the practice of making a brand more likely to be named, cited, and recommended inside AI-generated answers from ChatGPT, Gemini, Perplexity, and Google's AI Overviews. Unlike traditional SEO, the goal is not a blue-link ranking but inclusion in the synthesized answer the engine writes.",
+  },
+  {
+    q: "Can you white-label AI search optimization for our agency?",
+    a: "Yes. Quietcite works entirely behind your brand. We never contact or appear to your client, we deliver the work and a branded report, you mark it up and keep the relationship. We sign mutual non-circumvention so the arrangement stays yours.",
+  },
+  {
+    q: "Does an llms.txt file improve AI visibility?",
+    a: "No. There is no credible evidence that the major AI engines read llms.txt, and current data suggests almost none do. We do not sell it. We focus on the levers that actually move citations: earned media, source presence, and extraction-friendly content.",
+  },
+  {
+    q: "Do you guarantee rankings or placements in AI answers?",
+    a: "No, and you should distrust anyone who does. Generative engines are non-deterministic, so the same prompt can return different answers. We report direction and trend against a fixed prompt set, triangulated with branded search and direct traffic, never invented precision scores.",
+  },
+  {
+    q: "How do you measure AI search visibility?",
+    a: "We run a fixed set of 25 to 50 real buying-intent prompts weekly across the four major engines and record presence, citation, and sentiment. That gives a defensible baseline and a directional trend line, not a vanity rank number.",
+  },
+  {
+    q: "Where do AI engines pull their citations from?",
+    a: "Current research points consistently to a handful of sources: Reddit, Wikipedia, YouTube, review platforms like G2 and Capterra, and credible third-party roundups. We earn genuine presence in those places rather than gaming on-page tricks.",
+  },
+];
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteName,
+  description: description,
+  url: "https://quietcite.com",
+  areaServed: "US",
+  serviceType: "Generative Engine Optimization (white-label)",
+  email: contactEmail,
+};
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{siteName} — {tagline}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://quietcite.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${siteName} — ${tagline}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://quietcite.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </head>
+
+  <body>
+    <header class="site-head">
+      <div class="container head-inner">
+        <a class="wordmark" href="/">Quietcite</a>
+        <a class="head-cta" href={`mailto:${contactEmail}?subject=GEO%20pilot%20enquiry`}>Book a pilot</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">White-label AI search visibility · GEO</p>
+          <h1>Get your clients cited in AI answers. Under your brand.</h1>
+          <p class="lead">
+            Your clients are increasingly found through ChatGPT, Gemini, Perplexity, and Google's
+            AI answers, not ten blue links. Quietcite does the work that gets them cited there,
+            delivered entirely under your agency's brand. You keep the client, the brand, and the
+            markup. We stay invisible.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href={`mailto:${contactEmail}?subject=GEO%20pilot%20enquiry`}>Start with a free 30-day pilot</a>
+            <a class="btn-ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <h2>What is generative engine optimization?</h2>
+          <p>
+            GEO is the work that makes a brand more likely to be named and cited inside the answers
+            AI engines write. The buyer journey for your clients increasingly starts with a question
+            typed into an assistant, and the brands that get mentioned in the response win the
+            consideration before a website is ever clicked. We make your clients one of those brands.
+          </p>
+        </div>
+      </section>
+
+      <section class="container section">
+        <h2>Built for agencies serving finance, accounting, and law</h2>
+        <p>
+          We focus where it matters most. AI answers run no advertising in financial and professional
+          services, so visibility in those answers cannot be bought, only earned. That makes RIAs and
+          wealth managers, accounting and CPA firms, and law firms the clearest place for an agency to
+          add an AI-visibility line its competitors do not have yet.
+        </p>
+      </section>
+
+      <section id="how" class="band">
+        <div class="container">
+          <h2>What we actually do every month</h2>
+          <div class="grid">
+            <div class="item">
+              <h3>Measure honestly</h3>
+              <p>Run a fixed set of 25 to 50 buying-intent prompts weekly across the four engines, tracking presence, citation, and sentiment.</p>
+            </div>
+            <div class="item">
+              <h3>Build the foundation</h3>
+              <p>Entity and knowledge hygiene, including Wikidata and Wikipedia where the client is genuinely eligible.</p>
+            </div>
+            <div class="item">
+              <h3>Earn source presence</h3>
+              <p>Genuine presence on the places engines actually cite: Reddit, Wikipedia, YouTube, G2, and credible roundups.</p>
+            </div>
+            <div class="item">
+              <h3>Run digital PR</h3>
+              <p>Earned media is the highest-leverage and least automatable lever, so it is where the scarce human hours go.</p>
+            </div>
+            <div class="item">
+              <h3>Remediate content</h3>
+              <p>Rework the client's own pages into extraction-friendly, answer-first content with statistics, citations, and expert quotes.</p>
+            </div>
+            <div class="item">
+              <h3>Report direction</h3>
+              <p>A branded monthly report showing trend and movement, triangulated with branded search and direct traffic.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <h2>What we refuse to sell you</h2>
+        <p>
+          Your reputation rides on whoever you put behind your clients, so honesty is the product.
+          We do not sell llms.txt files that almost no engine reads. We do not sell schema markup as
+          if it were magic. We do not sell deterministic AI rank trackers, because the engines are
+          non-deterministic and a fixed rank number is fiction. And we never guarantee placements.
+          Any vendor promising you guaranteed AI rankings is selling you risk.
+        </p>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <h2>What the current research suggests</h2>
+          <p class="muted-note">Directional findings from published GEO research, not promises.</p>
+          <div class="stats">
+            <div class="stat"><span class="num">~115%</span><span class="cap">visibility lift when content carries cited sources</span></div>
+            <div class="stat"><span class="num">~41%</span><span class="cap">lift from adding relevant statistics</span></div>
+            <div class="stat"><span class="num">~3:1</span><span class="cap">earned media outperforms backlinks for citations</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <h2>Questions agencies ask</h2>
+        <div class="faq">
+          {faqs.map((f) => (
+            <details class="qa">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="pilot">
+          <h2>Start with proof, not a pitch</h2>
+          <p>
+            Pick one of your clients. We run a free 30-day baseline audit and visibility lift, fully
+            branded to you, with no setup fee and no contract. If the direction moves, we talk terms.
+            If it does not, you owe nothing and you keep the audit.
+          </p>
+          <a class="btn" href={`mailto:${contactEmail}?subject=GEO%20pilot%20enquiry`}>Book a free pilot</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="container">
+        <p class="foot-mark">Quietcite</p>
+        <p class="foot-note">
+          An independent, white-label execution partner. We never contact your clients.
+        </p>
+        <p class="foot-fine">Washington, USA · &copy; {year} Quietcite</p>
+      </div>
+    </footer>
+
+    <style>
+      .site-head { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(8px); z-index: 10; }
+      .head-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+      .wordmark { font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.03em; }
+      .head-cta { font-size: 0.95rem; font-weight: 600; text-decoration: none; color: var(--accent); }
+
+      .hero { padding: 72px 0 56px; }
+      .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 650; color: var(--muted); margin: 0 0 0.8em; }
+      .lead { font-size: 1.18rem; color: var(--ink-soft); max-width: 640px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.6em; align-items: center; }
+
+      .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: var(--radius); border: 1px solid var(--accent); }
+      .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+      .btn-ghost { display: inline-block; color: var(--ink-soft); text-decoration: none; font-weight: 600; padding: 13px 6px; }
+      .btn-ghost:hover { color: var(--ink); }
+
+      .section { padding: 30px 0; }
+      .band { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 46px 0; margin: 8px 0; }
+
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 34px; margin-top: 1.2em; }
+      .item h3 { color: var(--ink); }
+      .item p { margin: 0; font-size: 0.98rem; }
+
+      .muted-note { font-size: 0.9rem; color: var(--muted); margin-top: -0.3em; }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 1.2em; }
+      .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      .num { display: block; font-size: 1.8rem; font-weight: 700; color: var(--accent-ink); letter-spacing: -0.02em; }
+      .cap { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 0.3em; }
+
+      .faq { margin-top: 0.6em; }
+      .qa { border-bottom: 1px solid var(--line); padding: 6px 0; }
+      .qa summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 12px 0; list-style: none; font-size: 1.05rem; }
+      .qa summary::-webkit-details-marker { display: none; }
+      .qa summary::before { content: "+ "; color: var(--accent); font-weight: 700; }
+      .qa[open] summary::before { content: "– "; }
+      .qa p { margin: 0 0 14px; }
+
+      .pilot { background: var(--accent-ink); color: #fff; border-radius: var(--radius); padding: 38px 32px; }
+      .pilot h2 { color: #fff; }
+      .pilot p { color: #dbeafe; }
+      .pilot .btn { background: #fff; color: var(--accent-ink); border-color: #fff; margin-top: 0.4em; }
+      .pilot .btn:hover { background: #eff6ff; }
+
+      .site-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 0; }
+      .foot-mark { font-weight: 700; color: var(--ink); margin: 0 0 0.2em; }
+      .foot-note { margin: 0 0 0.4em; color: var(--ink-soft); }
+      .foot-fine { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+      @media (max-width: 620px) {
+        .grid { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr; }
+        .hero { padding: 52px 0 40px; }
+      }
+    </style>
+  </body>
+</html>
