@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // Production URL. Update if the primary domain ever changes.
 export default defineConfig({
-  site: 'https://quietcite.com',
+  site: 'https://www.quietcite.com',
   integrations: [sitemap()],
 });
